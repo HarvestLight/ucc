@@ -3,6 +3,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { navLinks } from "@/constants/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { NavLink, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -56,8 +57,8 @@ export default function Navbar() {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between py-3.5">
-        <a
-          href="#home"
+        <Link
+          to="/"
           className="relative flex items-center gap-2.5 shrink-0 group"
           onMouseEnter={() => setLogoHover(true)}
           onMouseLeave={() => setLogoHover(false)}
@@ -108,7 +109,7 @@ export default function Navbar() {
                 <span className="opacity-60">ommunity</span>
             </span>
           </motion.span>
-        </a>
+        </Link>
 
         {/* navbar desktop */}
         <ul

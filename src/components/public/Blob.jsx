@@ -1,24 +1,25 @@
 import { motion, useReducedMotion } from "framer-motion";
 
-/**
- * Blob — glow ambient di background.
- * Sekarang "pop out": scale + opacity berdenyut halus tanpa henti,
- * memberi kesan cahaya hidup di belakang konten.
- */
 export default function Blob({
   className = "",
   color = "#90CAF9",
   opacity = 0.35,
-  duration = 7,
+  duration = 8,
   delay = 0,
 }) {
   const shouldReduceMotion = useReducedMotion();
 
+  // Menggunakan radial gradient tanpa filter: blur()
+  const backgroundStyle = {
+    background: `radial-gradient(circle, ${color} 0%, rgba(255,255,255,0) 70%)`,
+    opacity,
+  };
+
   if (shouldReduceMotion) {
     return (
       <div
-        className={`blob ${className}`}
-        style={{ background: color, opacity }}
+        className={`blob-gradient ${className}`}
+        style={backgroundStyle}
         aria-hidden="true"
       />
     );
@@ -26,14 +27,11 @@ export default function Blob({
 
   return (
     <motion.div
-      className={`blob ${className}`}
-      style={{ background: color }}
+      className={`blob-gradient ${className}`}
+      style={backgroundStyle}
       aria-hidden="true"
-      initial={{ opacity: opacity * 0.7, scale: 0.9 }}
-      animate={{
-        opacity: [opacity * 0.7, opacity, opacity * 0.7],
-        scale: [0.9, 1.12, 0.9],
-      }}
+      initial={{ scale: 0.95 }}
+      animate={{ scale: [0.95, 1.05, 0.95] }}
       transition={{
         duration,
         delay,

@@ -4,27 +4,21 @@ const containerVariants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.05,
+      staggerChildren: 0.08,
+      delayChildren: 0.02,
     },
   },
 };
 
 export const itemVariants = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
-/**
- * StaggerGroup
- * Bungkus sekumpulan elemen (misalnya isi Hero) agar muncul satu per satu
- * begitu halaman dimuat, bukan menunggu scroll. Setiap child langsung
- * gunakan `itemVariants` lewat <motion.div variants={itemVariants}>.
- */
 export default function StaggerGroup({ children, className = "", ...rest }) {
   const shouldReduceMotion = useReducedMotion();
 

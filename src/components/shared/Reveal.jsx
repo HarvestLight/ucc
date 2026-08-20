@@ -1,28 +1,14 @@
 import { motion, useReducedMotion } from "framer-motion";
 
-/**
- * Reveal
- * Membungkus section/element apapun agar muncul dengan animasi fade + slide
- * saat pertama kali masuk viewport (scroll-triggered).
- *
- * Props:
- * - as: tag/elemen pembungkus (default "div")
- * - direction: "up" | "down" | "left" | "right" (default "up")
- * - delay: delay dalam detik sebelum animasi mulai
- * - duration: durasi animasi
- * - distance: jarak geser dalam px
- * - once: hanya animasi sekali (default true)
- * - amount: seberapa besar elemen harus terlihat sebelum trigger (0-1)
- */
 export default function Reveal({
   children,
   as = "div",
   direction = "up",
   delay = 0,
-  duration = 0.6,
-  distance = 28,
+  duration = 0.45,
+  distance = 20,
   once = true,
-  amount = 0.2,
+  amount = 0.15,
   className = "",
   ...rest
 }) {
@@ -50,8 +36,9 @@ export default function Reveal({
       className={className}
       initial={{ opacity: 0, ...offset }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once, amount }}
-      transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once, amount, margin: "0px 0px -40px 0px" }}
+      transition={{ duration, delay, ease: [0.16, 1, 0.3, 1] }}
+      style={{ willChange: "transform, opacity", transform: "translateZ(0)" }}
       {...rest}
     >
       {children}
